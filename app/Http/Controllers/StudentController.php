@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\\Http\\Controllers;
 
-use App\Models\Student;
-use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Request;
-use Illuminate\View\View;
+use App\\Models\\Student;
+use Illuminate\\Http\\RedirectResponse;
+use Illuminate\\Http\\Request;
+use Illuminate\\View\\View;
 
 class StudentController extends Controller
 {
@@ -31,6 +31,8 @@ class StudentController extends Controller
                 'unique:students,email',
             ],
             'gender' => ['required', 'in:Male,Female'],
+        ], [
+            'registration_number.unique' => 'This registration number already exists. Please enter a different registration number.',
         ]);
 
         Student::create($validated);
