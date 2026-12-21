@@ -44,7 +44,7 @@ class StudentController extends Controller
 
     public function index(): View
     {
-        $students = Student::latest()->get();
+        $students = Student::orderBy('id', 'asc')->get();
 
         return view('students', compact('students'));
     }
