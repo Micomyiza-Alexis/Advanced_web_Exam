@@ -46,7 +46,7 @@
     </div>
     <div class="card stat">
         <div class="stat-label">Latest record</div>
-        <div class="stat-value">{{ $students->isNotEmpty() ? '#' . $students->first()->id : '—' }}</div>
+        <div class="stat-value">{{ $students->isNotEmpty() ? '#' . $students->last()->id : '—' }}</div>
     </div>
 </div>
 
